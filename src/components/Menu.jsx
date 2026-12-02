@@ -1,7 +1,10 @@
 const CATEGORIES = ["All", "Starters", "Mains", "Desserts"];
 
-export default function Menu({ dishes, selectedCategory, onCategoryChange, onAddToCart }) {
-  const filteredDishes = dishes;
+export default function Menu({ dishes, selectedCategory, onCategoryChange, onAddToCart, onOpenDish }) {
+  const filteredDishes =
+    selectedCategory === "All"
+      ? dishes
+      : dishes.filter((dish) => dish.category === selectedCategory);
 
   return (
     <section className="menu">
@@ -21,14 +24,21 @@ export default function Menu({ dishes, selectedCategory, onCategoryChange, onAdd
 
       <div className="dish-grid">
         {filteredDishes.map((dish) => (
-          <div key={dish.id} className="dish-card">
+          <div
+            key={dish.id}
+            className="dish-card dish-card--clickable"
+            role="button"
+            tabIndex={0}
+            onClick={() => onOpenDish(dish)}
+            onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) onOpenDish(dish); }}
+          >
             <span className="dish-emoji">{dish.emoji}</span>
             <div className="dish-info">
               <h3>{dish.name}</h3>
               <p>{dish.description}</p>
               <div className="dish-footer">
                 <span className="dish-price">€{dish.price.toFixed(2)}</span>
-                <button className="add-btn" onClick={() => onAddToCart(dish)}>
+                <button className="add-btn" onClick={(e) => { e.stopPropagation(); onAddToCart(dish); }}>
                   Add to cart
                 </button>
               </div>

@@ -680,3 +680,48 @@ body {
   color: #9aaba0;
   margin-bottom: 8px;
 }
+
+/* ─── Fiche plat + Accords boissons ───────────────────── */
+.dish-card--clickable { cursor: pointer; }
+.dish-detail-backdrop { position: fixed; inset: 0; background: rgba(26, 39, 31, 0.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+.dish-detail { position: relative; background: white; border-radius: 12px; width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.dish-detail-close { position: absolute; top: 12px; right: 12px; border: none; background: none; font-size: 1.1rem; cursor: pointer; color: #6b7c71; }
+.dish-detail-head { display: flex; gap: 16px; align-items: flex-start; }
+.dish-detail-emoji { font-size: 2.4rem; line-height: 1; }
+.dish-detail-head h2 { font-size: 1.2rem; color: #1a271f; }
+.dish-detail-head p { font-size: 0.85rem; color: #6b7c71; margin: 2px 0 4px; line-height: 1.45; }
+.dish-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.view-cart-btn { padding: 7px 16px; background: white; color: #00a99c; border: 1px solid #00c1b2; border-radius: 4px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.view-cart-btn:hover { background: #e6f8f7; }
+.pairings { border-top: 1px solid #ede9e4; padding-top: 8px; }
+.pairings-title { font-size: 0.85rem; font-weight: 800; color: #1a271f; margin-bottom: 6px; }
+.pairings-list { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; }
+.pairing-item { display: flex; align-items: center; gap: 12px; }
+.pairing-emoji { font-size: 1.3rem; }
+.pairing-details { flex: 1; display: flex; flex-direction: column; }
+.pairing-name { font-size: 0.8rem; font-weight: 700; color: #1a271f; }
+.pairing-desc { font-size: 0.7rem; color: #6b7c71; }
+.pairing-price { font-size: 0.8rem; font-weight: 800; color: #1a271f; }
+.pairing-add:disabled { background: #c9d3cd; cursor: default; }
+.pairings-error { margin-top: 10px; font-size: 0.8rem; color: #c0392b; }
+.pairing-partner { font-size: 0.7rem; color: #00a99c; font-weight: 600; }
+.clear-cart-btn { align-self: flex-end; background: none; border: none; color: #c0392b; font-size: 0.8rem; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+.sommelier-open { align-self: flex-start; }
+.sommelier { border-top: 1px solid #ede9e4; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sommelier .pairings-title { margin-bottom: 0; }
+.sommelier-note { font-size: 0.75rem; color: #6b7c71; }
+.sommelier-log { display: flex; flex-direction: column; gap: 8px; }
+.sommelier-msg { font-size: 0.85rem; line-height: 1.45; padding: 8px 12px; border-radius: 10px; max-width: 92%; }
+.sommelier-msg--user { align-self: flex-end; background: #e6f8f7; }
+.sommelier-msg--assistant { align-self: flex-start; background: #f5f3f0; }
+.sommelier-drink { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-weight: 700; }
+.sommelier-drink .pairing-partner { display: block; }
+.sommelier-ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+.sommelier-form { display: flex; gap: 8px; }
+.sommelier-form input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid #d9d4cd; border-radius: 4px; font-size: 0.85rem; }
+.pairing-details { line-height: 1.25; }
+.pairing-item .pairing-partner { font-size: 0.66rem; }
+.pairing-item .pairing-add { padding: 5px 12px; font-size: 0.75rem; }
+.qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.qty-btn { width: 24px; height: 24px; border-radius: 4px; border: 1px solid #00c1b2; background: white; color: #00a99c; font-size: 1rem; font-weight: 700; line-height: 1; cursor: pointer; }
+.qty-btn:hover { background: #e6f8f7; }

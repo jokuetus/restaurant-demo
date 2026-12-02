@@ -13,3 +13,10 @@ export function cartItemCount(cart) {
 export function cartSubtotal(cart) {
   return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
+
+// +1 ou -1 sur une ligne ; une ligne qui tombe à 0 est retirée.
+export function changeQuantity(cart, id, delta) {
+  return cart
+    .map((item) => (item.id === id ? { ...item, quantity: item.quantity + delta } : item))
+    .filter((item) => item.quantity > 0);
+}

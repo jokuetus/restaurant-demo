@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { dishes, deliveryInfo } from "./data";
+import { dishes, drinks, pairingRules, deliveryInfo } from "./data";
 import Menu from "./components/Menu";
 import Cart from "./components/Cart";
 import PaymentModal from "./components/PaymentModal";
-import { addToCart as addItem, cartItemCount } from "./utils/cartQuantity";
+import DishDetail from "./components/DishDetail";
+import { addToCart as addItem, cartItemCount, changeQuantity } from "./utils/cartQuantity";
 import "./App.css";
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [showPayment, setShowPayment] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [openDish, setOpenDish] = useState(null);
 
   useEffect(() => {
     if (!cartOpen) return;
@@ -20,11 +22,20 @@ export default function App() {
   }, [cartOpen]);
 
   function addToCart(dish) {
-    setCart(addItem(cart, dish));
+    setCart((current) => addItem(current, dish));
+  }
+
+  // Ajout d'une boisson suggérée. Ajouter ?pairingError=1 à l'URL pour simuler
+  // une erreur réseau (le panier reste alors inchangé).
+  async function addPairedDrink(drink) {
+    if (new URLSearchParams(window.location.search).has("pairingError")) {
+      throw new Error("network");
+    }
+    setCart((current) => addItem(current, drink));
   }
 
   function removeFromCart(id) {
-    setCart(cart.filter((item) => item.id === id));
+    setCart((current) => current.filter((item) => item.id !== id));
   }
 
   const cartCount = cartItemCount(cart);
@@ -60,6 +71,7 @@ export default function App() {
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
           onAddToCart={addToCart}
+          onOpenDish={setOpenDish}
         />
       </main>
       <div
@@ -72,8 +84,22 @@ export default function App() {
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
         onRemove={removeFromCart}
+        onChangeQuantity={(id, delta) => setCart((current) => changeQuantity(current, id, delta))}
+        onClear={() => setCart([])}
         onCheckout={() => { setCartOpen(false); setShowPayment(true); }}
       />
+      {openDish && (
+        <DishDetail
+          dish={openDish}
+          drinks={drinks}
+          rules={pairingRules}
+          cart={cart}
+          onAddDish={addToCart}
+          onAddDrink={addPairedDrink}
+          onClose={() => setOpenDish(null)}
+          onViewCart={() => { setOpenDish(null); setCartOpen(true); }}
+        />
+      )}
       {showPayment && (
         <PaymentModal
           cart={cart}
